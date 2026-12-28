@@ -7,6 +7,8 @@
   const base=document.body.dataset.base, initial=document.body.dataset.page;
   const single=(location.protocol==='file:' && initial==='home') || !S.available();
   const pages={home:'홈',quiz:'검사하기',result:'검사 결과',history:'회차 비교',types:'캐릭터 도감',references:'참고문헌',settings:'설정'};
+  // SEO: 현재 HTML title과 같은 값으로 유지하세요.
+  const seoTitles={"home":"이솝우화 성향 테스트 · MBTI 기반 진로 탐색 | 우화의 숲","quiz":"24문항 이솝우화 성향 테스트 | 우화의 숲","result":"나의 성향 테스트 결과 | 우화의 숲","history":"학생별 검사 이력 및 회차 비교 | 우화의 숲","types":"MBTI 16개 유형과 이솝우화 캐릭터 도감 | 우화의 숲","references":"성향 테스트 채점 방식 · 참고문헌 | 우화의 숲","settings":"기록 저장 및 데이터 연결 설정 | 우화의 숲"};
   const esc=(s='')=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;', '"':'&quot;',"'":'&#39;'}[c]));
   const date=(s)=>new Intl.DateTimeFormat('ko-KR',{dateStyle:'medium',timeStyle:'short'}).format(new Date(s));
   const image=(name)=>`${base}/img/${name}`;
@@ -19,7 +21,7 @@
     const p=new URLSearchParams(params).toString();
     if (single) return `#${page}${p?'?'+p:''}`;
     if (location.protocol==='file:') return `${base}/index.html#${page}${p?'?'+p:''}`;
-    return `${base}/${page==='home'?'index.html':'sub/'+page+'.html'}${p?'#'+p:''}`;
+    return `${base}/${page==='home'?'':'sub/'+page+'.html'}${p?'#'+p:''}`;
   }
   function go(page,params={}) { location.href=href(page,params); }
   function route() {
@@ -39,9 +41,9 @@
   // 홈: 상담 시작, 도감 및 이력 확인으로 연결합니다.
   function renderHome(){
     const rows=getRows(), recent=latest(rows);
-    set(`<section class="hero"><div class="hero-copy"><p class="eyebrow">이솝우화로 만나는 나</p><h1>나의 성향을<br>이야기로 발견하는 시간.</h1><p class="hero-lead">우화 속 주인공과 닮은 나의 선호를 알아보고, 진로와 배움에 대해 이야기를 나눠 보세요.</p><div class="actions">${button('검사 시작하기 →','quiz')}${button('캐릭터 둘러보기','types',{},'btn outline')}</div><div class="hero-meta"><span>24개 문항</span><span>16개 캐릭터</span><span>상담 대화용</span></div></div><figure class="hero-art"><img src="${image('forest-fables.png')}" alt="숲에서 여우, 사자, 생쥐, 거북이와 새가 펼쳐진 이야기책을 함께 보는 삽화"><figcaption>한 권의 이야기, 서로 다른 가능성</figcaption></figure></section>
+    set(`<section class="hero"><div class="hero-copy"><p class="eyebrow">이솝우화로 만나는 나</p><h1>이솝우화로 만나는<br>나의 성향과 진로.</h1><p class="hero-lead">MBTI의 네 가지 선호 쌍을 참고한 상담용 24문항으로 우화 속 캐릭터와 닮은 성향을 알아보고, 진로와 배움에 대해 이야기해 보세요.</p><div class="actions">${button('검사 시작하기 →','quiz')}${button('캐릭터 둘러보기','types',{},'btn outline')}</div><div class="hero-meta"><span>24개 문항</span><span>16개 캐릭터</span><span>상담 대화용</span></div></div><figure class="hero-art"><img src="${image('forest-fables.png')}" width="1536" height="1024" fetchpriority="high" alt="숲에서 여우, 사자, 생쥐, 거북이와 새가 펼쳐진 이야기책을 함께 보는 삽화"><figcaption>한 권의 이야기, 서로 다른 가능성</figcaption></figure></section>
     <section class="section"><div class="section-head"><h2>상담을 시작하는 세 가지 단계</h2></div><div class="grid three"><article class="card step"><span class="step-num">01</span><h3>질문에 답하기</h3><p>최근의 자연스러운 행동을 떠올려 두 선택지 중 하나를 고릅니다.</p></article><article class="card step"><span class="step-num">02</span><h3>캐릭터 만나기</h3><p>우화 속 주인공과 연결된 성향, 강점과 대화 질문을 살펴봅니다.</p></article><article class="card step"><span class="step-num">03</span><h3>이전 회차 비교하기</h3><p>같은 상담 ID의 기록을 비교하며 경험과 환경의 변화를 이야기합니다.</p></article></div></section>
-    <section class="home-record card"><div><p class="eyebrow">나의 상담 기록</p><h2>${rows.length?'최근 검사 기록':'아직 기록이 없습니다.'}</h2><p>${recent?`${esc(recent.student)} · ${recent.round}회차 · ${recent.type} · ${esc(date(recent.createdAt))}`:'검사를 완료하면 이 브라우저에 기록을 보관할 수 있습니다.'}</p></div>${recent?button('최근 결과 보기','result',{id:recent.id},'btn outline'):button('회차 비교','history',{},'btn outline')}</section>
+    <section class="home-record card" data-nosnippet><div><p class="eyebrow">나의 상담 기록</p><h2>${rows.length?'최근 검사 기록':'아직 기록이 없습니다.'}</h2><p>${recent?`${esc(recent.student)} · ${recent.round}회차 · ${recent.type} · ${esc(date(recent.createdAt))}`:'검사를 완료하면 이 브라우저에 기록을 보관할 수 있습니다.'}</p></div>${recent?button('최근 결과 보기','result',{id:recent.id},'btn outline'):button('회차 비교','history',{},'btn outline')}</section>
     ${notice('이 서비스는 공식 MBTI® 검사가 아닌 자체 제작 상담용 탐색 도구입니다. 검사 결과만으로 진로, 선발, 교육 적합성을 결정하지 마세요.')}`);
   }
 
@@ -51,7 +53,7 @@
     const all=getRows();
     function intro(){
       const ids=[...new Set(all.map(r=>r.student))];
-      set(`${title('성향 탐색','이야기의 첫 장을 열어 볼까요?','정답은 없습니다. 이상적인 모습보다는 최근 자연스럽게 행동한 방식을 기준으로 답해 주세요.')}<div class="quiz-intro card"><form id="start-form"><label for="student">상담 ID 또는 닉네임</label><input id="student" maxlength="40" required value="${esc(student)}" list="student-list" autocomplete="off" placeholder="예: 상담-001"><datalist id="student-list">${ids.map(id=>`<option value="${esc(id)}"></option>`).join('')}</datalist><p class="help">이전 기록과 비교하려면 이전과 동일한 ID를 입력하세요. 실명, 전화번호 등 개인 식별 정보는 입력하지 않는 것을 권장합니다.</p><label class="check"><input type="checkbox" id="agree" required> <span>이 브라우저에 응답과 결과를 저장하는 것을 확인했습니다.</span></label><p class="help">공용 PC에서는 상담이 끝난 뒤 기록을 삭제해 주세요. Supabase 연결 전까지 외부로 검사 기록을 보내지 않습니다.</p><button class="btn primary" type="submit">24문항 시작하기 →</button></form></div>${notice('공식 심리검사 또는 진단 도구가 아니며, 응답은 상담을 위한 대화 자료입니다.')}`);
+      set(`${title('성향 탐색','이솝우화 성향 테스트','정답은 없습니다. 이상적인 모습보다는 최근 자연스럽게 행동한 방식을 기준으로 답해 주세요.')}<div class="quiz-intro card"><form id="start-form"><label for="student">상담 ID 또는 닉네임</label><input id="student" maxlength="40" required value="${esc(student)}" list="student-list" autocomplete="off" placeholder="예: 상담-001"><datalist id="student-list">${ids.map(id=>`<option value="${esc(id)}"></option>`).join('')}</datalist><p class="help">이전 기록과 비교하려면 이전과 동일한 ID를 입력하세요. 실명, 전화번호 등 개인 식별 정보는 입력하지 않는 것을 권장합니다.</p><label class="check"><input type="checkbox" id="agree" required> <span>이 브라우저에 응답과 결과를 저장하는 것을 확인했습니다.</span></label><p class="help">공용 PC에서는 상담이 끝난 뒤 기록을 삭제해 주세요. Supabase 연결 전까지 외부로 검사 기록을 보내지 않습니다.</p><button class="btn primary" type="submit">24문항 시작하기 →</button></form></div>${notice('공식 심리검사 또는 진단 도구가 아니며, 응답은 상담을 위한 대화 자료입니다.')}`);
       document.querySelector('#start-form').onsubmit=e=>{e.preventDefault();student=document.querySelector('#student').value.trim();if(!student){alert('상담 ID를 입력해 주세요.');return;}step=0;questions();};
     }
     function questions(){
@@ -113,7 +115,7 @@
 
   // 16개 도감: 범주 필터 및 상세 정보 열기.
   function renderTypes(){
-    set(`${title('이솝우화 캐릭터 도감','열여섯 가지 이야기','서로 다른 성향과 가능성을 우화 속 주인공들의 모습으로 살펴보세요.')}<div class="filters" role="group" aria-label="캐릭터 필터"><button class="filter active" data-filter="all">전체</button><button class="filter" data-filter="ST">ST · 사실과 논리</button><button class="filter" data-filter="SF">SF · 사실과 사람</button><button class="filter" data-filter="NF">NF · 가능성과 가치</button><button class="filter" data-filter="NT">NT · 가능성과 논리</button></div><div id="type-grid" class="type-grid"></div><dialog id="type-dialog"><div id="type-detail"></div><form method="dialog"><button class="btn primary">닫기</button></form></dialog>${notice('우화와 각 유형의 연결은 이 서비스에서 직접 만든 창작적 비유입니다. 모든 사람은 상황에 따라 다양한 행동을 할 수 있습니다.')}`);
+    set(`${title('이솝우화 캐릭터 도감','16가지 이솝우화 캐릭터','서로 다른 성향과 가능성을 우화 속 주인공들의 모습으로 살펴보세요.')}<div class="filters" role="group" aria-label="캐릭터 필터"><button class="filter active" data-filter="all">전체</button><button class="filter" data-filter="ST">ST · 사실과 논리</button><button class="filter" data-filter="SF">SF · 사실과 사람</button><button class="filter" data-filter="NF">NF · 가능성과 가치</button><button class="filter" data-filter="NT">NT · 가능성과 논리</button></div><div id="type-grid" class="type-grid"></div><dialog id="type-dialog"><div id="type-detail"></div><form method="dialog"><button class="btn primary">닫기</button></form></dialog>${notice('우화와 각 유형의 연결은 이 서비스에서 직접 만든 창작적 비유입니다. 모든 사람은 상황에 따라 다양한 행동을 할 수 있습니다.')}`);
     function cards(group){document.querySelector('#type-grid').innerHTML=Object.values(D.types).filter(t=>group==='all'||t.code.slice(1,3)===group).map(t=>`<button class="type-card" data-type="${t.code}"><span class="type-art" aria-hidden="true">${t.emoji}</span><span class="type-pill">${t.code}</span><strong>${esc(t.animal)}</strong><span>${esc(t.title)}</span><small>${esc(t.fable)} ↗</small></button>`).join('');document.querySelectorAll('[data-type]').forEach(el=>el.onclick=()=>{const t=D.types[el.dataset.type];document.querySelector('#type-detail').innerHTML=`<p class="eyebrow">${t.code} · ${esc(t.title)}</p><h2>${t.emoji} ${esc(t.animal)}</h2><p><strong>${esc(t.fable)}</strong></p><p>${esc(t.story)}</p><p>${esc(t.description)}</p><h3>대화의 시작</h3><ul>${t.questions.map(q=>`<li>${esc(q)}</li>`).join('')}</ul>`;document.querySelector('#type-dialog').showModal();});}
     document.querySelectorAll('[data-filter]').forEach(el=>el.onclick=()=>{document.querySelectorAll('[data-filter]').forEach(b=>{b.classList.toggle('active',b===el);b.setAttribute('aria-pressed',b===el?'true':'false');});cards(el.dataset.filter);});cards('all');
   }
@@ -121,17 +123,122 @@
   // 참고문헌: 출처에서 확인한 사실과 본 서비스의 독자적 설계를 구별합니다.
   function renderReferences(){
     const sources=[
-      ['Myers & Briggs Foundation','The Myers-Briggs Framework','https://www.myersbriggs.org/my-mbti-personality-type/myers-briggs-overview/','네 가지 선호 지표 E/I, S/N, T/F, J/P의 개념과 유형 코드 구성을 참고했습니다. 공식 문항이나 채점 방식은 사용하지 않았습니다.'],
-      ['Myers & Briggs Foundation','Personality Type and Careers','https://www.myersbriggs.org/type-in-my-life/personality-type-and-careers/','성격 유형은 진로 탐색 요소 중 하나이며 채용 및 선발에 사용하기 위한 도구가 아니라는 안내를 참고했습니다.'],
-      ['Project Gutenberg','Three hundred Aesop’s fables (George Fyler Townsend 번역)','https://www.gutenberg.org/ebooks/21','우화 제목과 등장 주인공, 이야기의 일부 상황을 참고했습니다. 이 사이트의 설명은 독자적인 한국어 요약 및 창작 해석입니다.'],
-      ['GitHub Docs','Configuring a publishing source for your GitHub Pages site','https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site','정적 사이트 배포 방식과 파일 구조를 참고했습니다.'],
-      ['MDN Web Docs','Window: localStorage','https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage','브라우저 출처(origin) 단위의 저장 특성 및 file: URL의 구현 차이를 참고했습니다.'],
-      ['Supabase Docs','Row Level Security','https://supabase.com/docs/guides/database/postgres/row-level-security','인증 사용자별 레코드 조회·삽입·삭제 접근 정책을 참고했습니다.'],
-      ['Supabase Docs','Securing your data','https://supabase.com/docs/guides/database/secure-data','공개 키와 비밀 키의 구분 및 RLS 설정 안내를 참고했습니다.'],
-      ['Supabase Docs','JavaScript: Installing','https://supabase.com/docs/reference/javascript/installing','선택적 클라이언트 라이브러리 로딩 방식을 참고했습니다.'],
-      ['Google Fonts','Nanum Gothic','https://fonts.google.com/specimen/Nanum+Gothic','나눔고딕 웹폰트 및 서체 정보를 참고했습니다.']
-    ];
-    set(`${title('참고문헌','연결의 근거와 설계 내역','이 서비스의 참고 자료와 별도로 만든 내용을 투명하게 공개합니다.')}<div class="grid two"><article class="card"><h2>확인된 내용</h2><ul class="clean-list"><li>Myers-Briggs의 네 선호 쌍에 따른 유형 코드 구성</li><li>이솝우화에 등장하는 이야기 및 주인공</li><li>정적 웹, 브라우저 저장소, Supabase 접근제어 방식</li></ul></article><article class="card"><h2>창작 및 미검증 요소</h2><ul class="clean-list"><li>독자 제작 24개 문항과 응답 비율 산정</li><li>16개 유형과 우화 캐릭터의 연결</li><li>성향 설명, 강점, 상담 질문, 교육 및 직무 탐색 예시</li><li>AI 생성 메인 삽화</li></ul></article></div><article class="card section"><h2>채점과 회차 비교 방식</h2><p>네 지표에 각 6개 문항을 배정했습니다. 선택한 응답 수를 6으로 나눈 뒤 백분율로 보여줍니다. 3:3일 때는 추가 자기 선택을 통해 코드만 정하고 원래 응답 분포를 유지합니다. 두 회차는 동일한 문항 버전일 때만 비교합니다.</p><p>문항의 신뢰도·타당도, 유형 매핑과 직업 적합도는 검증하지 않았습니다. 정식 심리검사가 아니며 상담, 교육, 선발의 단독 판단 기준으로 사용하지 않습니다.</p></article><section class="section"><h2>공식 문서 및 원전</h2><p class="help">자료 확인일: 2026년 12월 28일</p><div class="source-list">${sources.map(s=>`<article class="card source"><p class="eyebrow">${esc(s[0])}</p><h3><a href="${esc(s[2])}" target="_blank" rel="noopener noreferrer">${esc(s[1])} ↗</a></h3><p>${esc(s[3])}</p></article>`).join('')}</div></section>`);
+  [
+    "Myers & Briggs Foundation",
+    "The Myers-Briggs Framework",
+    "https://www.myersbriggs.org/my-mbti-personality-type/myers-briggs-overview/",
+    "네 가지 선호 지표 E/I, S/N, T/F, J/P의 개념과 유형 코드 구성을 참고했습니다. 공식 문항이나 채점 방식은 사용하지 않았습니다."
+  ],
+  [
+    "Myers & Briggs Foundation",
+    "Personality Type and Careers",
+    "https://www.myersbriggs.org/type-in-my-life/personality-type-and-careers/",
+    "성격 유형은 진로 탐색 요소 중 하나이며 채용 및 선발에 사용하기 위한 도구가 아니라는 안내를 참고했습니다."
+  ],
+  [
+    "Project Gutenberg",
+    "Three hundred Aesop’s fables (George Fyler Townsend 번역)",
+    "https://www.gutenberg.org/ebooks/21",
+    "우화 제목과 등장 주인공, 이야기의 일부 상황을 참고했습니다. 이 사이트의 설명은 독자적인 한국어 요약 및 창작 해석입니다."
+  ],
+  [
+    "GitHub Docs",
+    "Configuring a publishing source for your GitHub Pages site",
+    "https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site",
+    "정적 사이트 배포 방식과 파일 구조를 참고했습니다."
+  ],
+  [
+    "MDN Web Docs",
+    "Window: localStorage",
+    "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage",
+    "브라우저 출처(origin) 단위의 저장 특성 및 file: URL의 구현 차이를 참고했습니다."
+  ],
+  [
+    "Supabase Docs",
+    "Row Level Security",
+    "https://supabase.com/docs/guides/database/postgres/row-level-security",
+    "인증 사용자별 레코드 조회·삽입·삭제 접근 정책을 참고했습니다."
+  ],
+  [
+    "Supabase Docs",
+    "Securing your data",
+    "https://supabase.com/docs/guides/database/secure-data",
+    "공개 키와 비밀 키의 구분 및 RLS 설정 안내를 참고했습니다."
+  ],
+  [
+    "Supabase Docs",
+    "JavaScript: Installing",
+    "https://supabase.com/docs/reference/javascript/installing",
+    "선택적 클라이언트 라이브러리 로딩 방식을 참고했습니다."
+  ],
+  [
+    "Google Fonts",
+    "Nanum Gothic",
+    "https://fonts.google.com/specimen/Nanum+Gothic",
+    "나눔고딕 웹폰트 및 서체 정보를 참고했습니다."
+  ],
+  [
+    "Google Search Central",
+    "검색엔진 최적화 기본 가이드",
+    "https://developers.google.com/search/docs/fundamentals/seo-starter-guide",
+    "검색용 제목, 설명, 본문과 내부 링크를 참고했습니다."
+  ],
+  [
+    "Google Search Central",
+    "JavaScript SEO 기본 사항",
+    "https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics",
+    "공개 페이지의 초기 HTML과 렌더링 후 제목이 일치하도록 설계했습니다."
+  ],
+  [
+    "Google Search Central",
+    "사이트맵 만들기 및 제출",
+    "https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap",
+    "색인 대상의 절대 URL 사이트맵을 만들었습니다."
+  ],
+  [
+    "Google Search Central",
+    "noindex를 통한 색인 방지",
+    "https://developers.google.com/search/docs/crawling-indexing/block-indexing",
+    "개인화된 결과와 기록 관리 화면을 검색 색인에서 제외했습니다."
+  ],
+  [
+    "Google Crawling Infrastructure",
+    "robots.txt 파일 만들기",
+    "https://developers.google.com/crawling/docs/robots-txt/create-robots-txt",
+    "호스트 루트의 robots.txt 적용 범위를 확인했습니다."
+  ],
+  [
+    "네이버 서치어드바이저",
+    "사이트 등록 및 소유확인",
+    "https://searchadvisor.naver.com/guide/faq-start-register",
+    "소유 확인 후 수집·색인 현황을 확인하는 방법을 참고했습니다."
+  ],
+  [
+    "네이버 서치어드바이저",
+    "RSS 및 사이트맵 제출",
+    "https://searchadvisor.naver.com/guide/request-feed",
+    "검색로봇에 주요 URL을 알리는 사이트맵 제출 방법을 참고했습니다."
+  ],
+  [
+    "Open Graph Protocol",
+    "The Open Graph protocol",
+    "https://ogp.me/",
+    "외부 공유 제목·설명·대표 이미지·대표 URL과 이미지 크기 정보를 반영했습니다."
+  ],
+  [
+    "Google Search Central",
+    "Image sitemaps",
+    "https://developers.google.com/search/docs/crawling-indexing/sitemaps/image-sitemaps",
+    "메인 화면에서 사용하는 이솝우화 삽화를 이미지 사이트맵에 포함했습니다."
+  ],
+  [
+    "Google Search Central",
+    "Favicon in Search",
+    "https://developers.google.com/search/docs/appearance/favicon-in-search",
+    "브라우저 및 모바일 홈 화면용 아이콘 정보를 작성했습니다. 프로젝트 하위 경로의 검색 파비콘 노출은 호스트 정책에 따릅니다."
+  ]
+];
+    set(`${title('참고문헌','검사 방식과 참고문헌','이 서비스의 참고 자료와 별도로 만든 내용을 투명하게 공개합니다.')}<div class="grid two"><article class="card"><h2>확인된 내용</h2><ul class="clean-list"><li>Myers-Briggs의 네 선호 쌍에 따른 유형 코드 구성</li><li>이솝우화에 등장하는 이야기 및 주인공</li><li>정적 웹, 브라우저 저장소, Supabase 접근제어 방식</li></ul></article><article class="card"><h2>창작 및 미검증 요소</h2><ul class="clean-list"><li>독자 제작 24개 문항과 응답 비율 산정</li><li>16개 유형과 우화 캐릭터의 연결</li><li>성향 설명, 강점, 상담 질문, 교육 및 직무 탐색 예시</li><li>AI 생성 메인 삽화</li></ul></article></div><article class="card section"><h2>채점과 회차 비교 방식</h2><p>네 지표에 각 6개 문항을 배정했습니다. 선택한 응답 수를 6으로 나눈 뒤 백분율로 보여줍니다. 3:3일 때는 추가 자기 선택을 통해 코드만 정하고 원래 응답 분포를 유지합니다. 두 회차는 동일한 문항 버전일 때만 비교합니다.</p><p>문항의 신뢰도·타당도, 유형 매핑과 직업 적합도는 검증하지 않았습니다. 정식 심리검사가 아니며 상담, 교육, 선발의 단독 판단 기준으로 사용하지 않습니다.</p></article><section class="section"><h2>공식 문서 및 원전</h2><p class="help">자료 확인일: 2026년 12월 28일</p><div class="source-list">${sources.map(s=>`<article class="card source"><p class="eyebrow">${esc(s[0])}</p><h3><a href="${esc(s[2])}" target="_blank" rel="noopener noreferrer">${esc(s[1])} ↗</a></h3><p>${esc(s[3])}</p></article>`).join('')}</div></section>`);
   }
 
   // 설정: 관리자 인증 후에만 수동 업로드/가져오기/원격 삭제를 허용합니다.
@@ -153,7 +260,7 @@
   }
 
   function render(){
-    const [page,params]=route();renderNav(page);document.title=`${pages[page]} | 우화의 숲`;
+    const [page,params]=route();renderNav(page);document.title=seoTitles[page];
     try{({home:renderHome,quiz:renderQuiz,result:renderResult,history:renderHistory,types:renderTypes,references:renderReferences,settings:renderSettings}[page]||renderHome)(params);}
     catch(e){set(`${empty('화면을 불러오지 못했습니다.',e.message,button('홈으로','home'))}`);console.error(e);}
     const storageNotice=document.querySelector('#storage-notice');storageNotice.hidden=S.available();

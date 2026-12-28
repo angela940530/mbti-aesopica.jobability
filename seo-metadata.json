@@ -1,0 +1,138 @@
+{
+  "siteName": "우화의 숲",
+  "siteUrl": "https://angela940530.github.io/mbti-aesopica.jobability/",
+  "generatedDate": "2026-12-28",
+  "sitemap": "https://angela940530.github.io/mbti-aesopica.jobability/sitemap.xml",
+  "robots": "https://angela940530.github.io/mbti-aesopica.jobability/robots.txt",
+  "robotsHostRoot": "https://angela940530.github.io/robots.txt",
+  "shareImage": {
+    "url": "https://angela940530.github.io/mbti-aesopica.jobability/img/og-cover.png",
+    "asset": "img/og-cover.png",
+    "width": 1734,
+    "height": 907,
+    "bytes": 2471421,
+    "mime": "image/png",
+    "alt": "우화의 숲 — 이솝우화 성향 테스트. 숲속 여우, 까마귀, 거북이와 펼쳐진 책"
+  },
+  "favicon": {
+    "url": "https://angela940530.github.io/mbti-aesopica.jobability/img/favicon.png",
+    "width": 64,
+    "height": 64
+  },
+  "appleTouchIcon": {
+    "url": "https://angela940530.github.io/mbti-aesopica.jobability/img/apple-touch-icon.png",
+    "width": 180,
+    "height": 180
+  },
+  "pages": [
+    {
+      "file": "index.html",
+      "url": "https://angela940530.github.io/mbti-aesopica.jobability/",
+      "title": "이솝우화 성향 테스트 · MBTI 기반 진로 탐색 | 우화의 숲",
+      "description": "이솝우화 주인공과 연결한 24문항 성향 테스트로 네 가지 선호 지표, 16개 캐릭터, 강점과 직업 탐색 방향을 알아보세요. 공식 MBTI 검사가 아닌 진로 상담용 도구입니다.",
+      "robots": "index, follow, max-image-preview:large",
+      "canonical": "https://angela940530.github.io/mbti-aesopica.jobability/",
+      "ogTitle": "이솝우화 성향 테스트 · MBTI 기반 진로 탐색 | 우화의 숲",
+      "ogDescription": "이솝우화 주인공과 연결한 24문항 성향 테스트로 네 가지 선호 지표, 16개 캐릭터, 강점과 직업 탐색 방향을 알아보세요. 공식 MBTI 검사가 아닌 진로 상담용 도구입니다.",
+      "ogImage": "https://angela940530.github.io/mbti-aesopica.jobability/img/og-cover.png",
+      "ogImageWidth": "1734",
+      "ogImageHeight": "907",
+      "twitterCard": "summary_large_image",
+      "structuredData": true
+    },
+    {
+      "file": "sub/quiz.html",
+      "url": "https://angela940530.github.io/mbti-aesopica.jobability/sub/quiz.html",
+      "title": "24문항 이솝우화 성향 테스트 | 우화의 숲",
+      "description": "24개의 상담용 질문으로 에너지 방향, 정보 수집, 의사 결정, 생활 방식의 선호를 탐색하세요. 같은 상담 ID로 이전 회차와 비교할 수 있습니다.",
+      "robots": "index, follow, max-image-preview:large",
+      "canonical": "https://angela940530.github.io/mbti-aesopica.jobability/sub/quiz.html",
+      "ogTitle": "24문항 이솝우화 성향 테스트 | 우화의 숲",
+      "ogDescription": "24개의 상담용 질문으로 에너지 방향, 정보 수집, 의사 결정, 생활 방식의 선호를 탐색하세요. 같은 상담 ID로 이전 회차와 비교할 수 있습니다.",
+      "ogImage": "https://angela940530.github.io/mbti-aesopica.jobability/img/og-cover.png",
+      "ogImageWidth": "1734",
+      "ogImageHeight": "907",
+      "twitterCard": "summary_large_image",
+      "structuredData": true
+    },
+    {
+      "file": "sub/types.html",
+      "url": "https://angela940530.github.io/mbti-aesopica.jobability/sub/types.html",
+      "title": "MBTI 16개 유형과 이솝우화 캐릭터 도감 | 우화의 숲",
+      "description": "거북이, 까마귀, 비둘기, 사자 등 이솝우화의 16개 캐릭터와 성향별 특징, 상담 질문을 둘러보세요. 유형과 우화의 연결은 창작적 해석입니다.",
+      "robots": "index, follow, max-image-preview:large",
+      "canonical": "https://angela940530.github.io/mbti-aesopica.jobability/sub/types.html",
+      "ogTitle": "MBTI 16개 유형과 이솝우화 캐릭터 도감 | 우화의 숲",
+      "ogDescription": "거북이, 까마귀, 비둘기, 사자 등 이솝우화의 16개 캐릭터와 성향별 특징, 상담 질문을 둘러보세요. 유형과 우화의 연결은 창작적 해석입니다.",
+      "ogImage": "https://angela940530.github.io/mbti-aesopica.jobability/img/og-cover.png",
+      "ogImageWidth": "1734",
+      "ogImageHeight": "907",
+      "twitterCard": "summary_large_image",
+      "structuredData": true
+    },
+    {
+      "file": "sub/references.html",
+      "url": "https://angela940530.github.io/mbti-aesopica.jobability/sub/references.html",
+      "title": "성향 테스트 채점 방식 · 참고문헌 | 우화의 숲",
+      "description": "Myers-Briggs 선호 지표와 이솝우화 원전을 참고한 문항 설계, 동점 처리, 유형 연결, 해석의 한계와 공식 출처를 확인하세요.",
+      "robots": "index, follow, max-image-preview:large",
+      "canonical": "https://angela940530.github.io/mbti-aesopica.jobability/sub/references.html",
+      "ogTitle": "성향 테스트 채점 방식 · 참고문헌 | 우화의 숲",
+      "ogDescription": "Myers-Briggs 선호 지표와 이솝우화 원전을 참고한 문항 설계, 동점 처리, 유형 연결, 해석의 한계와 공식 출처를 확인하세요.",
+      "ogImage": "https://angela940530.github.io/mbti-aesopica.jobability/img/og-cover.png",
+      "ogImageWidth": "1734",
+      "ogImageHeight": "907",
+      "twitterCard": "summary_large_image",
+      "structuredData": true
+    },
+    {
+      "file": "sub/result.html",
+      "url": "https://angela940530.github.io/mbti-aesopica.jobability/sub/result.html",
+      "title": "나의 성향 테스트 결과 | 우화의 숲",
+      "description": "검사 결과와 이솝우화 캐릭터, 선호 지표, 진로 상담 질문을 확인하는 화면입니다.",
+      "robots": "noindex, follow",
+      "canonical": null,
+      "ogTitle": null,
+      "ogDescription": null,
+      "ogImage": null,
+      "ogImageWidth": null,
+      "ogImageHeight": null,
+      "twitterCard": null,
+      "structuredData": false
+    },
+    {
+      "file": "sub/history.html",
+      "url": "https://angela940530.github.io/mbti-aesopica.jobability/sub/history.html",
+      "title": "학생별 검사 이력 및 회차 비교 | 우화의 숲",
+      "description": "이 브라우저에 저장된 상담 ID별 기록과 회차별 응답 분포를 관리합니다.",
+      "robots": "noindex, follow",
+      "canonical": null,
+      "ogTitle": null,
+      "ogDescription": null,
+      "ogImage": null,
+      "ogImageWidth": null,
+      "ogImageHeight": null,
+      "twitterCard": null,
+      "structuredData": false
+    },
+    {
+      "file": "sub/settings.html",
+      "url": "https://angela940530.github.io/mbti-aesopica.jobability/sub/settings.html",
+      "title": "기록 저장 및 데이터 연결 설정 | 우화의 숲",
+      "description": "브라우저 로컬 저장소와 선택적 Supabase 데이터 연동을 관리하는 화면입니다.",
+      "robots": "noindex, follow",
+      "canonical": null,
+      "ogTitle": null,
+      "ogDescription": null,
+      "ogImage": null,
+      "ogImageWidth": null,
+      "ogImageHeight": null,
+      "twitterCard": null,
+      "structuredData": false
+    }
+  ],
+  "verification": {
+    "google": "발급 후 index.html의 head에 추가",
+    "naver": "발급 후 index.html의 head에 추가"
+  }
+}

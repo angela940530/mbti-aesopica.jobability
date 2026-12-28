@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <!-- 검색 노출 대상만 포함하며 URL은 실제 GitHub Pages 주소입니다. -->
+  <url>
+    <loc>https://angela940530.github.io/mbti-aesopica.jobability/</loc>
+    <image:image><image:loc>https://angela940530.github.io/mbti-aesopica.jobability/img/forest-fables.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://angela940530.github.io/mbti-aesopica.jobability/sub/quiz.html</loc>
+  </url>
+  <url>
+    <loc>https://angela940530.github.io/mbti-aesopica.jobability/sub/types.html</loc>
+  </url>
+  <url>
+    <loc>https://angela940530.github.io/mbti-aesopica.jobability/sub/references.html</loc>
+  </url>
+</urlset>

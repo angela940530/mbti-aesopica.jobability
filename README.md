@@ -69,3 +69,49 @@ RLS가 있어도 로컬 브라우저의 기록은 같은 브라우저 프로필�
 이 도구는 정식 MBTI® 검사가 아닙니다. 네 가지 선호 쌍의 개념 및 이솝우화 원전을 토대로 독자적으로 만든 24문항과 16개 연결입니다. 타당도 및 신뢰도를 검증하지 않았습니다. 결과, 강점 및 직업 탐색 분야는 상담 대화의 시작점으로만 활용하세요. 채용, 반 배정 또는 교육 참여의 선발 근거로 사용하지 마세요. 동점은 추가 자기 선택을 통해 코드만 정하고 비율은 50:50으로 유지합니다.
 
 출처 및 설계 내역은 상단의 ‘참고문헌’ 페이지에서 확인할 수 있습니다.
+
+## 7. SEO 설정 및 검색엔진 등록 (2026-12-28)
+
+최종 GitHub Pages 주소: `https://angela940530.github.io/mbti-aesopica.jobability/`
+
+### 반영한 설정
+
+- 각 HTML `<head>`에 고유한 제목과 설명, Open Graph 및 Twitter Card 메타데이터를 직접 작성했습니다. 주요 공개 페이지에는 실제 주소에 맞춘 canonical 및 JSON-LD `WebPage` 구조화 데이터를 추가했습니다.
+- 홈, 검사 소개, 캐릭터 도감, 참고문헌은 검색 노출 대상으로 설정했습니다. 공개 페이지의 주요 설명과 제목을 JavaScript 실행 전 HTML에서도 읽을 수 있게 작성했습니다.
+- 결과, 회차 비교, 설정은 `noindex, follow`로 적용했습니다. 이는 검색엔진의 색인 제어이며, 로그인이나 접근 제어를 대신하지 않습니다. 사용자 데이터는 로컬 저장소 또는 인증된 Supabase 접근 정책으로 별도 보호해야 합니다.
+- `sitemap.xml`에는 검색 노출 대상으로 지정한 4개 페이지의 절대 URL과 메인 화면의 기존 삽화 URL을 이미지 사이트맵 형식으로 포함했습니다. `img/favicon.png`와 `img/apple-touch-icon.png`는 각각 브라우저 및 홈 화면 아이콘입니다. 새로 제작한 `img/og-cover.png`는 가로형 링크 공유 대표 이미지이며 기존 메인 화면의 `img/forest-fables.png`는 그대로 유지합니다.
+- `SEO-METADATA.md`와 `seo-metadata.json`에는 각 페이지의 실제 메타정보, URL, 공개 정책, 공유 이미지 경로 및 배포 후 점검 방법을 별도로 기록했습니다. 실제 메타정보는 각 HTML 파일의 `<head>`에 직접 포함되어 있습니다. 명세 파일을 수정하는 것만으로 HTML 설정이 바뀌지는 않습니다.
+- `.nojekyll` 파일은 GitHub Pages에서 정적 파일을 그대로 배포하도록 포함했습니다.
+- `robots.txt`는 URL 접두사 구조 때문에 참고용입니다. Google은 **호스트 루트**(`https://angela940530.github.io/robots.txt`)의 파일을 읽으며, 프로젝트 하위 경로의 파일은 사이트 전체의 robots.txt로 적용되지 않습니다. 호스트 루트를 직접 관리한다면 기존 robots.txt 규칙을 검토한 후 `Sitemap: https://angela940530.github.io/mbti-aesopica.jobability/sitemap.xml`만 적절히 추가합니다. 기존 사이트의 크롤링 정책을 덮어쓰지 마세요. 결과·회차·설정 페이지는 robots.txt에서 차단하지 않아야 검색로봇이 HTML의 noindex 태그를 읽을 수 있습니다.
+- Google 검색의 별도 사이트명 기능은 도메인·서브도메인 단위만 지원하므로 GitHub Pages 프로젝트 주소의 사이트명이 반드시 ‘우화의 숲’으로 표시되는 것은 아닙니다.
+
+### 배포 후 Google Search Console
+
+1. GitHub Pages 배포가 완료된 뒤 위 실제 주소에 접속하여 정상 작동하는지 확인합니다.
+2. https://search.google.com/search-console 에 접속해 실제 GitHub Pages 주소를 **URL 접두어 속성**으로 추가합니다.
+3. HTML 태그 확인 방식이 제공되면 실제 발급된 `google-site-verification` 메타태그를 `index.html`의 `<head>` 주석 위치에 넣고 재배포한 뒤 소유 확인합니다. 또는 Search Console이 안내하는 검증 방법을 사용합니다. 확인 코드는 아직 발급받지 않아 넣지 않았습니다.
+4. 사이트맵 메뉴에서 `sitemap.xml`을 제출합니다. 전체 주소: https://angela940530.github.io/mbti-aesopica.jobability/sitemap.xml
+5. URL 검사에서 홈·검사 소개·도감·참고문헌의 색인 가능 여부, canonical과 페이지 상태를 확인하고 필요한 경우 색인 생성을 요청합니다.
+
+### 배포 후 네이버 서치어드바이저
+
+1. https://searchadvisor.naver.com/ 에 접속하여 웹마스터 도구에서 사이트 등록과 소유 확인을 진행합니다.
+2. HTML 태그 인증이 가능하다면 발급받은 `naver-site-verification` 태그를 `index.html`의 `<head>`에 삽입합니다. 서치어드바이저가 호스트 루트를 요구한다면 `https://angela940530.github.io/`에 대한 관리 권한 및 루트 배포가 필요할 수 있습니다. 프로젝트 하위 경로 등록 가능 여부는 실제 도구에서 확인하세요.
+3. 소유 확인이 완료되면 사이트맵 제출 메뉴에서 위 사이트맵 주소를 제출하고 수집·색인 결과를 확인합니다.
+
+### URL, 검색 문구 변경 방법
+
+`index.html`, `sub/quiz.html`, `sub/types.html`, `sub/references.html`의 SEO 주석 아래 제목, 설명, canonical, OG 메타데이터, JSON-LD를 수정하세요. `js/app.js`의 `seoTitles`와 초기 HTML 및 동적 화면의 제목도 일치시켜 주세요. 다른 GitHub 주소나 커스텀 도메인으로 변경할 때는 `sitemap.xml`, `robots.txt`의 URL도 모두 바꿉니다.
+
+검색 등록과 색인·검색 노출은 실제 배포 및 검색엔진의 판단이 필요한 단계입니다. 소유확인과 사이트맵 제출, 검색 랭킹은 아직 확인되지 않았습니다. 메타 키워드 단순 나열이나 검증되지 않은 별점·리뷰는 넣지 않았습니다.
+
+SEO 공식 참고 자료:
+
+- Google Search Central: https://developers.google.com/search/docs/fundamentals/seo-starter-guide
+- JavaScript SEO: https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics
+- 사이트맵: https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap
+- noindex: https://developers.google.com/search/docs/crawling-indexing/block-indexing
+- robots.txt: https://developers.google.com/crawling/docs/robots-txt/create-robots-txt
+- 사이트명: https://developers.google.com/search/docs/appearance/site-names
+- 네이버 사이트 등록: https://searchadvisor.naver.com/guide/faq-start-register
+- 네이버 사이트맵: https://searchadvisor.naver.com/guide/request-feed

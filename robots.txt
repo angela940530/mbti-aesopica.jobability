@@ -1,0 +1,6 @@
+# GitHub project subdirectory: copy to host root only if you administer that host.
+# Never block result/history/settings here: crawlers must be able to see their noindex tags.
+User-agent: *
+Allow: /
+
+Sitemap: https://angela940530.github.io/mbti-aesopica.jobability/sitemap.xml
