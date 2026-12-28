@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <!-- GitHub Pages와 로컬 파일에서 모두 사용할 수 있는 상대 경로 -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="이솝우화로 나의 성향과 진로를 탐색하는 상담용 웹입니다.">
+  <title>홈 | 우화의 숲</title>
+  <!-- 나눔고딕: 인터넷 연결 시 웹폰트, 오프라인에서는 설치된 서체 또는 시스템 글꼴 -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&display=swap">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body data-page="home" data-base=".">
+  <!-- 공통 메뉴: app.js의 renderNav()에서 현재 페이지와 실제 링크를 구성합니다. -->
+  <a class="skip" href="#main">본문 바로가기</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a id="brand" class="brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">❧</span>
+        <span>우화의 숲<small>AESOP'S CAREER STORIES</small></span>
+      </a>
+      <nav id="nav" class="nav" aria-label="주 메뉴">
+        <a href="./index.html" aria-current="page">홈</a>
+        <a href="./sub/quiz.html">검사하기</a>
+        <a href="./sub/result.html">검사 결과</a>
+        <a href="./sub/history.html">회차 비교</a>
+        <a href="./sub/types.html">캐릭터 도감</a>
+        <a href="./sub/references.html">참고문헌</a>
+        <a href="./sub/settings.html">설정</a>
+      </nav>
+    </div>
+  </header>
+  <!-- 보안 설정 때문에 저장할 수 없을 때에만 표시합니다. -->
+  <div id="storage-notice" class="notice storage-notice" role="status" hidden></div>
+  <!-- 화면 콘텐츠는 app.js의 home 화면 함수에서 렌더링합니다. -->
+  <main id="main" class="container" tabindex="-1">
+    <noscript><section class="card"><h1>홈</h1><p>이솝우화로 나의 성향과 진로를 탐색하는 상담용 웹입니다.</p><p>검사와 기록 관리 기능을 이용하려면 브라우저에서 JavaScript를 활성화해 주세요.</p></section></noscript>
+  </main>
+  <footer class="footer">
+    <p><strong>우화의 숲</strong> · 이솝우화 기반 진로 상담용 성향 탐색</p>
+    <p>공식 MBTI® 검사가 아니며, 진로·교육·채용 선발의 단독 판단 기준으로 사용하지 않습니다.</p>
+  </footer>
+  <!-- 순서 유지: 문항 데이터 → 저장소 → 클라우드 설정 → 어댑터 → UI -->
+  <script src="./js/data.js" defer></script>
+  <script src="./js/storage.js" defer></script>
+  <script src="./js/supabase-config.js" defer></script>
+  <script src="./js/cloud.js" defer></script>
+  <script src="./js/app.js" defer></script>
+</body>
+</html>
