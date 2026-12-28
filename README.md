@@ -79,7 +79,7 @@ RLS가 있어도 로컬 브라우저의 기록은 같은 브라우저 프로필�
 - 각 HTML `<head>`에 고유한 제목과 설명, Open Graph 및 Twitter Card 메타데이터를 직접 작성했습니다. 주요 공개 페이지에는 실제 주소에 맞춘 canonical 및 JSON-LD `WebPage` 구조화 데이터를 추가했습니다.
 - 홈, 검사 소개, 캐릭터 도감, 참고문헌은 검색 노출 대상으로 설정했습니다. 공개 페이지의 주요 설명과 제목을 JavaScript 실행 전 HTML에서도 읽을 수 있게 작성했습니다.
 - 결과, 회차 비교, 설정은 `noindex, follow`로 적용했습니다. 이는 검색엔진의 색인 제어이며, 로그인이나 접근 제어를 대신하지 않습니다. 사용자 데이터는 로컬 저장소 또는 인증된 Supabase 접근 정책으로 별도 보호해야 합니다.
-- `sitemap.xml`에는 검색 노출 대상으로 지정한 4개 페이지의 절대 URL과 메인 화면의 기존 삽화 URL을 이미지 사이트맵 형식으로 포함했습니다. `img/favicon.png`와 `img/apple-touch-icon.png`는 각각 브라우저 및 홈 화면 아이콘입니다. 새로 제작한 `img/og-cover.png`는 가로형 링크 공유 대표 이미지이며 기존 메인 화면의 `img/forest-fables.png`는 그대로 유지합니다.
+- `sitemap.xml`에는 검색 노출 대상으로 지정한 4개 페이지의 절대 URL과 메인 화면의 기존 삽화 URL을 이미지 사이트맵 형식으로 포함했습니다. `img/favicon.png`와 `img/apple-touch-icon.png`는 각각 브라우저 및 홈 화면 아이콘입니다. 새로 제작한 `img/og-share.jpg`는 가로형 링크 공유 대표 이미지이며 기존 메인 화면의 `img/forest-fables.png`는 그대로 유지합니다.
 - `SEO-METADATA.md`와 `seo-metadata.json`에는 각 페이지의 실제 메타정보, URL, 공개 정책, 공유 이미지 경로 및 배포 후 점검 방법을 별도로 기록했습니다. 실제 메타정보는 각 HTML 파일의 `<head>`에 직접 포함되어 있습니다. 명세 파일을 수정하는 것만으로 HTML 설정이 바뀌지는 않습니다.
 - `.nojekyll` 파일은 GitHub Pages에서 정적 파일을 그대로 배포하도록 포함했습니다.
 - `robots.txt`는 URL 접두사 구조 때문에 참고용입니다. Google은 **호스트 루트**(`https://angela940530.github.io/robots.txt`)의 파일을 읽으며, 프로젝트 하위 경로의 파일은 사이트 전체의 robots.txt로 적용되지 않습니다. 호스트 루트를 직접 관리한다면 기존 robots.txt 규칙을 검토한 후 `Sitemap: https://angela940530.github.io/mbti-aesopica.jobability/sitemap.xml`만 적절히 추가합니다. 기존 사이트의 크롤링 정책을 덮어쓰지 마세요. 결과·회차·설정 페이지는 robots.txt에서 차단하지 않아야 검색로봇이 HTML의 noindex 태그를 읽을 수 있습니다.
@@ -115,3 +115,13 @@ SEO 공식 참고 자료:
 - 사이트명: https://developers.google.com/search/docs/appearance/site-names
 - 네이버 사이트 등록: https://searchadvisor.naver.com/guide/faq-start-register
 - 네이버 사이트맵: https://searchadvisor.naver.com/guide/request-feed
+
+
+## 8. 공유 이미지 최종 배포 확인
+
+- 현재 배포 대상은 **mbti-aesopica.jobability** 저장소입니다. 이름 끝에 숫자 2가 없는 주소입니다.
+- 공유 이미지는 1200×630px JPG(약 199KB)로 최적화했습니다. 이전 PNG 파일도 호환성을 위해 남겨 두었습니다.
+- GitHub Actions의 최신 Pages 배포 성공을 확인한 후 `https://angela940530.github.io/mbti-aesopica.jobability/img/og-share.jpg`를 직접 열어 확인합니다. 정상적으로 나타나면 카카오톡 URL 메타 정보 관리 도구에서 **캐시 초기화** 후 메타 정보를 다시 조회합니다.
+- 업로드할 때 압축 해제 폴더 자체가 아니라 그 내부의 `index.html`, `.nojekyll`, `img/`, `css/`, `js/`, `sub/`, `sql/` 등 전체 내용을 저장소 최상위에 올립니다. 파일·폴더의 소문자 이름을 그대로 유지합니다.
+- `supabase-config.js`는 기본 로컬 모드입니다. 기존 Supabase 설정이 있다면 그 파일의 기존 설정을 유지하세요.
+- 실제 웹사이트 반영 여부는 배포 및 캐시 초기화 후 확인할 수 있습니다.
